@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🚀 مدرسه فضایی شایان — مأموریت مسئولیت‌پذیری</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space-dark: #0f0c29;
+            --space-purple: #302b63;
+            --space-blue: #24243e;
+            --neon-blue: #00f2fe;
+            --neon-pink: #ff2e63;
+            --neon-purple: #a95cff;
+            --planet-yellow: #ffde59;
+            --text-light: #f0f4ff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, var(--space-dark), var(--space-purple), var(--space-blue));
+            color: var(--text-light);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- استایل‌های فیکس ویدیو (تضمینی) --- */
+        .video-box-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: #000;
+            border: 3px solid var(--neon-blue);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .video-responsive-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* نسبت تصویر 16:9 */
+            height: 0;
+        }
+
+        .video-responsive-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* -------------------------------------- */
+
+        /* پس‌زمینه فضایی */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, var(--neon-blue), transparent),
+                radial-gradient(2px 2px at 50px 80px, var(--neon-pink), transparent),
+                radial-gradient(1px 1px at 150px 120px, var(--neon-purple), transparent);
+            background-size: 400px 400px;
+            opacity: 0.5;
+            z-index: -2;
+            animation: starTwinkle 8s infinite alternate;
+        }
+
+        @keyframes starTwinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInUp 0.6s ease forwards;
+            min-height: 80vh;
+            padding: 25px;
+            background: rgba(15, 12, 41, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* هدر و عناوین */
+        .header { text-align: center; margin-bottom: 30px; }
+        
+        .school-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .teacher-title {
+            font-size: 1.4rem;
+            color: var(--planet-yellow);
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255, 222, 89, 0.3);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .content-title {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .content-title::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--neon-pink);
+            margin: 5px auto 0;
+            border-radius: 2px;
+        }
+
+        /* متن‌های طولانی */
+        .lesson-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-right: 4px solid var(--neon-blue);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-paragraph {
+            font-size: 1.2rem;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* دکمه‌ها و ورودی */
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: 2px solid var(--neon-blue);
+            background: rgba(0, 15, 40, 0.6);
+            color: white;
+            text-align: center;
+            display: block;
+            margin: 30px auto;
+            transition: 0.3s;
+        }
+        .name-input:focus { box-shadow: 0 0 15px var(--neon-blue); outline: none; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            min-width: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary { background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4); }
+        .btn-secondary { background: linear-gradient(90deg, #4a3c8c, #2d1b69); border: 1px solid rgba(255,255,255,0.2); }
+        
+        .btn:hover { transform: translateY(-3px) scale(1.02); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* آزمون */
+        .question-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(169, 92, 255, 0.3);
+        }
+
+        .option {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .option:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--neon-blue); }
+        .option.selected { background: rgba(255, 46, 99, 0.3); border-color: var(--neon-pink); position: relative; }
+        .option.selected::before { content: "✔"; position: absolute; left: 15px; color: var(--neon-pink); }
+
+        /* نتایج و بررسی پاسخ‌ها */
+        .review-container {
+            margin-top: 30px;
+            display: none; /* در ابتدا مخفی */
+            animation: fadeInUp 0.5s;
+        }
+
+        .review-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 5px solid gray;
+            text-align: right;
+        }
+
+        .review-item.correct { border-left-color: #00ff99; background: rgba(0, 255, 153, 0.1); }
+        .review-item.wrong { border-left-color: #ff2e63; background: rgba(255, 46, 99, 0.1); }
+
+        .review-question { font-weight: bold; margin-bottom: 10px; color: white; }
+        .review-detail { font-size: 0.95rem; margin-bottom: 5px; }
+        .label-user { color: var(--neon-blue); }
+        .label-correct { color: #00ff99; }
+
+        /* موبایل */
+        @media (max-width: 600px) {
+            .school-name { font-size: 1.6rem; }
+            .btn { width: 100%; margin-bottom: 10px; }
+            .lesson-paragraph { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <div class="header">
+                <h1 class="school-name">مدرسه فضایی شایان</h1>
+                <div class="teacher-title">فرمانده ایستگاه: خانم ابراهیمی</div>
+                <h3 style="margin-top: 20px; color: var(--text-light);">مأموریت ویژه: مسئولیت‌پذیری</h3>
+            </div>
+            
+            <div class="lesson-section" style="text-align: center;">
+                <p class="lesson-paragraph">
+                    سلام به همه فضانوردان جوان مدرسه شایان! به ایستگاه فضایی ما خوش آمدید.
+                    امروز قرار است یاد بگیریم چطور مثل یک فرمانده واقعی، مسئولیت کارهایمان را قبول کنیم.
+                    آیا برای پرتاب به دنیای مهارت‌های جدید آماده‌اید؟
+                </p>
+            </div>
+
+            <input type="text" id="studentName" class="name-input" placeholder="نام فضانورد (دانش‌آموز) را وارد کنید" maxlength="25">
+            
+            <div class="btn-group">
+                <button id="startBtn" class="btn btn-primary" disabled>🚀 آغاز مأموریت</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="header">
+                <h2 class="content-title">تماشای پیام ویدیویی</h2>
+            </div>
+            
+            <div class="lesson-section" style="text-align: center;">
+                <p>فضانورد عزیز! لطفاً با دقت به این ویدیو نگاه کن. در این ویدیو رازهای مهمی درباره مسئولیت‌پذیری در فضا و زمین نهفته است که برای عبور از مراحل بعد به آن‌ها نیاز داری.</p>
+            </div>
+
+            <div class="video-box-container">
+                <div class="video-responsive-wrapper">
+                    <iframe 
+                        src="https://drive.google.com/file/d/1jhRjtVhLiiQkm-c0z7jVfHgoVGelJD2P/preview" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button id="backToPage1" class="btn btn-secondary">بازگشت</button>
+                <button id="nextToPage3" class="btn btn-primary">ادامه مأموریت</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="header"><h2 class="content-title">درس‌نامه فرماندهی: بخش اول</h2></div>
+            
+            <div class="lesson-section">
+                <h3 class="section-title">🌟 چرا مسئولیت‌پذیری قدرت جادویی ماست؟</h3>
+                <p class="lesson-paragraph">
+                    مسئولیت‌پذیری مثل سوخت فضاپیماست؛ بدون آن هیچ‌جا نمی‌رویم! وقتی ما مسئولیت کارهایمان را قبول می‌کنیم، یعنی قول می‌دهیم وظایفمان را به درستی و سر وقت انجام دهیم.
+                </p>
+                <p class="lesson-paragraph">
+                    این کار باعث می‌شود معلم‌ها، دوستان و خانواده به ما <strong>اعتماد</strong> کنند. یک فضانورد مسئولیت‌پذیر کسی است که حتی وقتی کسی او را نگاه نمی‌کند، کارش را درست انجام می‌دهد. این ویژگی باعث می‌شود شما در مدرسه و خانه محبوب و قابل احترام باشید و همه روی شما حساب کنند.
+                </p>
+            </div>
+
+            <div class="lesson-section">
+                <h3 class="section-title">⚠️ خطرات بی‌مسئولیتی در فضا</h3>
+                <p class="lesson-paragraph">
+                    تصور کنید یک فضانورد فراموش کند دکمه اکسیژن را فشار دهد! بی‌مسئولیتی می‌تواند خطرناک باشد. اگر ما کارهایمان را گردن دیگران بیندازیم یا وظایفمان را انجام ندهیم، کم‌کم دوستانمان را از دست می‌دهیم.
+                </p>
+                <p class="lesson-paragraph">
+                    کسی دوست ندارد با فردی هم‌گروه شود که کارهایش را انجام نمی‌دهد. بی‌مسئولیتی باعث می‌شود همیشه از برنامه‌ها عقب بمانیم، نگران باشیم و دیگران دیگر به ما کارهای مهم را نسپارند.
+                </p>
+            </div>
+
+            <div class="btn-group">
+                <button id="backToPage2" class="btn btn-secondary">بازگشت به ویدیو</button>
+                <button id="nextToPage4" class="btn btn-primary">صفحه بعد</button>
+            </div>
+        </div>
+
+        <div id="page4" class="page">
+            <div class="header"><h2 class="content-title">درس‌نامه فرماندهی: بخش پایانی</h2></div>
+            
+            <div class="lesson-section">
+                <h3 class="section-title">✨ شجاعت پذیرش اشتباه</h3>
+                <p class="lesson-paragraph">
+                    همه آدم‌ها و حتی بهترین فضانوردان هم گاهی اشتباه می‌کنند. اما فرق یک «قهرمان» با بقیه چیست؟ قهرمان کسی است که وقتی اشتباه کرد، شجاعانه می‌گوید: <strong>«من این کار را کردم و معذرت می‌خواهم.»</strong>
+                </p>
+                <p class="lesson-paragraph">
+                    پنهان کردن اشتباه یا مقصر دانستن دیگران (بهانه‌آوری) کار افراد ضعیف است. وقتی اشتباهت را می‌پذیری و سعی می‌کنی آن را جبران کنی، نشان می‌دهی که چقدر بزرگ و قدرتمند هستی. این یعنی تو فرمانده کارهای خودت هستی!
+                </p>
+            </div>
+
+            <div class="lesson-section">
+                <h3 class="section-title">🚀 آماده پرواز هستی؟</h3>
+                <p class="lesson-paragraph">
+                    حالا که یاد گرفتیم مسئولیت‌پذیری یعنی انجام دقیق وظایف و پذیرفتن نتیجه کارهایمان (چه خوب و چه بد)، وقت آن است که دانش خود را در آزمایشگاه فضایی امتحان کنی. نگران نباش، اگر دقت کنی حتماً موفق می‌شوی!
+                </p>
+            </div>
+
+            <div class="btn-group">
+                <button id="backToPage3" class="btn btn-secondary">مرور درس قبل</button>
+                <button id="nextToQuiz" class="btn btn-primary">ورود به آزمون</button>
+            </div>
+        </div>
+
+        <div id="page5" class="page">
+            <div class="header">
+                <h2 class="content-title">آزمون فضایی</h2>
+                <div style="font-size: 1.5rem; color: var(--neon-pink); font-weight: bold; margin-top: 10px;" id="timer">06:00</div>
+            </div>
+            
+            <div id="quizContainer">
+                </div>
+
+            <div class="btn-group">
+                <button id="submitQuiz" class="btn btn-primary" style="width: 100%; max-width: 300px;" disabled>ثبت نهایی و دریافت کارنامه</button>
+            </div>
+        </div>
+
+        <div id="page6" class="page">
+            <div class="header"><h2 class="content-title">کارنامه مأموریت</h2></div>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h3 id="resultName" style="color: var(--neon-blue); font-size: 1.8rem; margin-bottom: 20px;"></h3>
+                <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 15px;">
+                    امتیاز شما: <span id="scoreResult" style="color: var(--planet-yellow)"></span>
+                </div>
+                <p id="feedbackMessage" style="font-size: 1.3rem; padding: 15px; border-radius: 10px; background: rgba(255,255,255,0.1);"></p>
+            </div>
+
+            <div class="btn-group">
+                <button id="showAnswersBtn" class="btn btn-secondary">🔍 بررسی پاسخ‌نامه</button>
+                <button id="restartQuiz" class="btn btn-primary">🔄 شروع مجدد مأموریت</button>
+            </div>
+
+            <div id="answersContainer" class="review-container">
+                <h3 style="text-align: center; color: var(--neon-blue); margin-bottom: 20px;">تحلیل پاسخ‌های شما</h3>
+                <div id="reviewContent"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- مدیریت صفحات و المان‌ها ---
+        const pages = {
+            page1: document.getElementById('page1'),
+            page2: document.getElementById('page2'),
+            page3: document.getElementById('page3'),
+            page4: document.getElementById('page4'),
+            page5: document.getElementById('page5'),
+            page6: document.getElementById('page6')
+        };
+
+        const btns = {
+            start: document.getElementById('startBtn'),
+            next2: document.getElementById('nextToPage3'),
+            next3: document.getElementById('nextToPage4'),
+            next4: document.getElementById('nextToQuiz'),
+            submit: document.getElementById('submitQuiz'),
+            restart: document.getElementById('restartQuiz'),
+            back2: document.getElementById('backToPage1'),
+            back3: document.getElementById('backToPage2'),
+            back4: document.getElementById('backToPage3'),
+            showAns: document.getElementById('showAnswersBtn') // دکمه جدید
+        };
+
+        const inputName = document.getElementById('studentName');
+        const reviewContainer = document.getElementById('answersContainer');
+        const reviewContent = document.getElementById('reviewContent');
+
+        let studentName = "";
+        let userAnswers = [null, null, null, null, null, null];
+        let timerInterval;
+
+        // سوالات آزمون
+        const questions = [
+            { 
+                q: "مسئولیت‌پذیری دقیقاً یعنی چه؟", 
+                opts: ["اینکه کارهای دیگران را انجام دهم", "اینکه فرمانده کارهای خودم باشم و وظایفم را انجام دهم", "اینکه فقط استراحت کنم و خوش بگذرانم"], 
+                c: 1 
+            },
+            { 
+                q: "مهم‌ترین فایده مسئولیت‌پذیری چیست؟", 
+                opts: ["جلب اعتماد دیگران و پیشرفت در کارها", "خسته شدن زیاد", "دیر رسیدن به مدرسه"], 
+                c: 0 
+            },
+            { 
+                q: "اگر در یک گروه فضایی مسئولیت‌پذیر نباشی، چه می‌شود؟", 
+                opts: ["همه تو را دوست خواهند داشت", "دیگران دیگر روی تو حساب نمی‌کنند و به تو اعتماد ندارند", "همیشه برنده مسابقه می‌شوی"], 
+                c: 1 
+            },
+            { 
+                q: "اگر وظایفمان را انجام ندهیم...", 
+                opts: ["کارها بهتر پیش می‌رود", "بقیه خوشحال می‌شوند", "باعث دردسر برای خودمان و دیگران می‌شویم"], 
+                c: 2 
+            },
+            { 
+                q: "داشتن حس مسئولیت‌پذیری باعث چه حسی در ما می‌شود؟", 
+                opts: ["ترس و نگرانی", "اعتماد به نفس و قدرت", "غم و اندوه"], 
+                c: 1 
+            },
+            { 
+                q: "یک قهرمان فضایی وقتی اشتباه می‌کند، چه واکنشی دارد؟", 
+                opts: ["اشتباهش را پنهان می‌کند", "می‌گوید تقصیر دیگران بود", "شجاعانه اشتباهش را می‌پذیرد و جبران می‌کند"], 
+                c: 2 
+            }
+        ];
+
+        // تابع تغییر صفحه
+        function showPage(pid) {
+            Object.values(pages).forEach(p => p.classList.remove('active'));
+            pages[pid].classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // --- رویدادها ---
+
+        // فعال شدن دکمه شروع با نوشتن نام
+        inputName.addEventListener('input', (e) => {
+            if(e.target.value.trim().length > 0) btns.start.disabled = false;
+            else btns.start.disabled = true;
+        });
+
+        btns.start.addEventListener('click', () => {
+            studentName = inputName.value;
+            showPage('page2');
+        });
+
+        // نویگیشن
+        btns.next2.addEventListener('click', () => showPage('page3'));
+        btns.next3.addEventListener('click', () => showPage('page4'));
+        btns.next4.addEventListener('click', () => {
+            setupQuiz();
+            showPage('page5');
+        });
+
+        btns.back2.addEventListener('click', () => showPage('page1'));
+        btns.back3.addEventListener('click', () => showPage('page2'));
+        btns.back4.addEventListener('click', () => showPage('page3'));
+
+        // ثبت آزمون
+        btns.submit.addEventListener('click', calculateResult);
+        
+        // شروع مجدد
+        btns.restart.addEventListener('click', () => {
+            inputName.value = '';
+            btns.start.disabled = true;
+            reviewContainer.style.display = 'none'; // مخفی کردن بخش مرور
+            showPage('page1');
+        });
+
+        // نمایش پاسخ‌نامه (دکمه جدید)
+        btns.showAns.addEventListener('click', () => {
+            generateReview();
+            reviewContainer.style.display = 'block';
+            reviewContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // --- منطق آزمون ---
+
+        function setupQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            userAnswers = [null, null, null, null, null, null];
+            btns.submit.disabled = true;
+
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `<div style="margin-bottom:15px; font-weight:bold; font-size:1.1rem;">${idx+1}. ${q.q}</div>`;
+                
+                q.opts.forEach((opt, optIdx) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'option';
+                    btn.textContent = opt;
+                    btn.onclick = () => selectOption(idx, optIdx, card);
+                    card.appendChild(btn);
+                });
+                container.appendChild(card);
+            });
+            startTimer();
+        }
+
+        function selectOption(qIdx, optIdx, card) {
+            userAnswers[qIdx] = optIdx;
+            const options = card.querySelectorAll('.option');
+            options.forEach(o => o.classList.remove('selected'));
+            options[optIdx].classList.add('selected');
+
+            // اگر تمام سوالات پاسخ داده شده باشد، دکمه فعال شود
+            if(!userAnswers.includes(null)) btns.submit.disabled = false;
+        }
+
+        function startTimer() {
+            let time = 360; // 6 دقیقه
+            clearInterval(timerInterval);
+            const display = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                time--;
+                const m = Math.floor(time/60).toString().padStart(2,'0');
+                const s = (time%60).toString().padStart(2,'0');
+                display.textContent = `${m}:${s}`;
+                if(time <= 0) calculateResult();
+            }, 1000);
+        }
+
+        function calculateResult() {
+            clearInterval(timerInterval);
+            let score = 0;
+            questions.forEach((q, idx) => {
+                if(userAnswers[idx] === q.c) score++;
+            });
+
+            document.getElementById('resultName').textContent = "فضانورد " + studentName;
+            document.getElementById('scoreResult').textContent = `${score} از 6`;
+            
+            let msg = "";
+            if(score === 6) msg = "فوق‌العاده! تو یک فرمانده واقعی و مسئولیت‌پذیری! مأموریت با موفقیت کامل انجام شد. 🌟";
+            else if(score >= 4) msg = "آفرین! عملکردت خیلی خوب بود. تو در مسیر تبدیل شدن به یک قهرمان فضایی هستی. 👍";
+            else msg = "تلاشت خوب بود، اما نیاز داری ویدیو و درس‌ها را دوباره با دقت بیشتری ببینی. دوباره امتحان کن! 💪";
+            
+            document.getElementById('feedbackMessage').textContent = msg;
+            showPage('page6');
+        }
+
+        // تابع تولید محتوای بررسی پاسخ‌ها
+        function generateReview() {
+            reviewContent.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const userChoiceIndex = userAnswers[idx];
+                const isCorrect = userChoiceIndex === q.c;
+                const userChoiceText = userChoiceIndex !== null ? q.opts[userChoiceIndex] : "پاسخ نداده‌اید";
+                const correctChoiceText = q.opts[q.c];
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+                
+                itemDiv.innerHTML = `
+                    <div class="review-question">سوال ${idx + 1}: ${q.q}</div>
+                    <div class="review-detail"><span class="label-user">پاسخ شما:</span> ${userChoiceText} ${isCorrect ? '✅' : '❌'}</div>
+                    ${!isCorrect ? `<div class="review-detail"><span class="label-correct">پاسخ صحیح:</span> ${correctChoiceText}</div>` : ''}
+                `;
+                reviewContent.appendChild(itemDiv);
+            });
+        }
+    </script>
+</body>
+</html>
